@@ -3,3 +3,4 @@ res/data/
 res/posters/
 scripts/tmdb_key.txt
 __pycache__/
+.worktrees/

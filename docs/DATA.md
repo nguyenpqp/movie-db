@@ -48,7 +48,7 @@ Each candidate's details (`/movie/{id}` with release dates, credits, videos and 
 
 - **Automatic, by TMDB genre:** Horror, Documentary (incl. concert films), TV Movie.
 - **Automatic, Vietnam only:** runtime under 40 minutes (shorts).
-- **By hand** (`res/exclusions.json`, matched by `"Title (year)"`, or by title alone for every year):
+- **By hand** (`res/exclusions.json`, matched by `"Title (year)"`, where the year is the one shown on the site):
   - Faith-based
   - US sports (American football, baseball, basketball)
   - US politics

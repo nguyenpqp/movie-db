@@ -16,6 +16,7 @@ import gzip
 import json
 import pathlib
 import re
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES = ROOT / "res"
@@ -67,6 +68,9 @@ def main():
                     films[m["id"]] = m
 
     manual = load_json(RES / "exclusions.json", {}).get("exclude", {})
+    bad = [k for k in manual if not re.search(r" \(\d{4}\)$", k)]
+    if bad:
+        sys.exit(f"res/exclusions.json: keys need a year, e.g. \"Title (2023)\": {bad}")
     keep, drop = [], []
 
     for m in films.values():
@@ -116,7 +120,7 @@ def main():
             continue
 
         genres = as_list(m.get("genres"))
-        reason = manual.get(f"{m['title']} ({year})") or manual.get(m["title"])
+        reason = manual.get(f"{m['title']} ({year})")
         if not reason:
             reason = next((GENRE_REASON[g] for g in genres if g in GENRE_REASON), None)
         if not reason and kind == "Vietnam" and 0 < (m.get("runtime") or 0) < 40:
